@@ -1,0 +1,26 @@
+.section {
+  padding-block: 80px;
+  background: var(--lilac);
+}
+
+.inner {
+  display: grid;
+  gap: 24px;
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 112px;
+  }
+
+  .inner {
+    grid-template-columns: 1fr 1.44fr;
+    gap: 48px;
+  }
+}

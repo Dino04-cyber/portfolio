@@ -1,0 +1,135 @@
+/* Each card sets its own colours; the rules below just read them. */
+.card {
+  --card-background: var(--lilac);
+  --card-text: var(--black);
+  --card-secondary: var(--black);
+  --preview-background: var(--white);
+  --preview-shape: var(--lilac);
+
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--card-background);
+  color: var(--card-text);
+}
+
+.card:nth-of-type(even) {
+  --card-background: var(--black);
+  --card-text: var(--white);
+  --card-secondary: var(--grey-on-dark);
+  --preview-background: var(--lilac);
+  --preview-shape: var(--white);
+  --focus: var(--lilac);
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: clamp(1.625rem, 1.4rem + 1vw, 2rem);
+  line-height: 1.2;
+}
+
+.description,
+.tools {
+  margin-bottom: 16px;
+  color: var(--card-secondary);
+}
+
+.tools {
+  font-size: 0.875rem;
+}
+
+/* The negative margin lines the text up while leaving room for the
+   rounded hover background. */
+.link {
+  display: inline-block;
+  margin-left: -20px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.card:nth-of-type(even) .link {
+  color: var(--lilac);
+}
+
+.link:hover {
+  background: var(--black);
+  color: var(--lilac);
+}
+
+.card:nth-of-type(even) .link:hover {
+  background: var(--lilac);
+  color: var(--black);
+}
+
+.screenshot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+}
+
+.screenshot img {
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  height: 100%;
+  padding: 8%;
+  background: var(--preview-background);
+}
+
+.placeholderHeading,
+.placeholderLine {
+  height: 6%;
+  border-radius: 999px;
+}
+
+.placeholderHeading {
+  width: 45%;
+  background: var(--black);
+}
+
+.placeholderLine {
+  width: 70%;
+  background: var(--preview-shape);
+}
+
+.placeholderTiles {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+
+.placeholderTiles div {
+  border-radius: 12px;
+  background: var(--preview-shape);
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+    padding: 48px;
+  }
+}
+
+/* Stacking: each card sticks near the top while the next slides over it.
+   Keep in sync with CAN_STACK in ScrollAnimations.tsx. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 640px) {
+  .card {
+    position: sticky;
+    top: calc(24px + var(--index) * 16px);
+  }
+
+  /* Bring a covered card forward when a keyboard user tabs into it. */
+  .card:has(:focus-visible) {
+    z-index: 1;
+  }
+}

@@ -1,0 +1,16 @@
+.section {
+  padding-block: 72px;
+}
+
+.list {
+  /* Flex, not grid: sticky cards can't leave their own grid row. */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 96px;
+  }
+}
