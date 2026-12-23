@@ -1,43 +1,41 @@
-/* Overlaps the hero by 1px so no hairline gap shows between them. */
 .header {
-  margin-bottom: -1px;
-}
-
-.inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 8px;
-  padding-block: 16px;
+  padding-block: 12px;
 }
 
 .name {
-  font-weight: 600;
-}
-
-.dot {
-  color: var(--lilac);
+  color: var(--heading);
+  font-weight: 700;
 }
 
 .nav {
   display: flex;
   /* Lines the link text up with the page edge, not the link padding. */
-  margin-inline: -12px;
+  margin-inline: -8px;
   font-size: 0.875rem;
 }
 
 .nav a {
-  padding: 12px;
+  padding: 12px 8px;
   border-radius: 999px;
 }
 
 .nav a:hover {
-  color: var(--lilac);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (min-width: 600px) {
+  .header {
+    padding-block: 20px;
+  }
+
   .nav {
-    gap: 8px;
+    gap: 16px;
   }
 }

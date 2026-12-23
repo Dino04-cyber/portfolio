@@ -1,16 +1,13 @@
 :root {
-  --black: #0b0b0d;
-  --white: #ffffff;
-  --lilac: #c4b0ff;
+  color-scheme: light;
 
-  /* Greys: secondary text, thin lines and the phone frame in the hero. */
-  --grey-on-dark: #c3c7cf;
-  --grey-on-light: #55585f;
-  --grey-line: #d2d2d7;
-  --grey-frame: #2c2c31;
-
-  /* Dark sections override this so the focus ring is always visible. */
-  --focus: var(--black);
+  --page: #f7f3ea;
+  --card: #fffdf8;
+  --border: #ddd5c8;
+  --heading: #2a2f36; /* Also buttons and the focus ring. */
+  --text: #4a4f57;
+  --accent: #3b6a91;
+  --accent-soft: #a9c6da; /* Fills only: too pale for text. */
 }
 
 * {
@@ -20,10 +17,23 @@
 }
 
 body {
-  background: var(--white);
-  color: var(--black);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
   line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -32,7 +42,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus, var(--heading));
   outline-offset: 3px;
 }
 
@@ -41,29 +51,32 @@ main:focus {
   outline: none;
 }
 
-h1,
-h2 {
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-/* Shared page width: 1040px including the 24px side padding. */
+/* Shared page width: 1120px including the 24px side padding. */
 .container {
   width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
+  max-width: 1120px;
+  margin-inline: auto;
   padding-inline: 24px;
 }
 
-.dark {
-  --focus: var(--lilac);
-  background: var(--black);
-  color: var(--white);
+.section {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+/* Read out by screen readers but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .skip-link {
@@ -73,8 +86,8 @@ h2 {
   z-index: 1;
   padding: 12px 20px;
   border-radius: 999px;
-  background: var(--lilac);
-  color: var(--black);
+  background: var(--heading);
+  color: var(--page);
   font-weight: 600;
 }
 

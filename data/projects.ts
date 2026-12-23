@@ -2,33 +2,36 @@ export type Project = {
   title: string;
   description: string;
   tools: string[];
-  // Leave out url and image until they exist: the card then shows no link
-  // and a drawn preview instead.
+  // Leave out url and image until they exist: the card then skips them.
   url?: string;
   // A real screenshot saved in /public, e.g. "/projects/my-site.png".
   image?: { src: string; alt: string };
+  // Shows a "Demo" label. Only set to false for real client work.
+  demo: boolean;
   published: boolean;
 };
 
-// Templates: replace each one with a real project when it's ready.
 const projects: Project[] = [
   {
     title: "Project 1",
-    description: "Coming soon. Details and a live link will be added here.",
+    description: "",
     tools: [],
-    published: true,
+    demo: true,
+    published: false,
   },
   {
     title: "Project 2",
-    description: "Coming soon. Details and a live link will be added here.",
+    description: "",
     tools: [],
-    published: true,
+    demo: true,
+    published: false,
   },
   {
     title: "Project 3",
-    description: "Coming soon. Details and a live link will be added here.",
+    description: "",
     tools: [],
-    published: true,
+    demo: true,
+    published: false,
   },
 ];
 

@@ -1,52 +1,24 @@
-import { publishedProjects } from "@/data/projects";
+import { WEBSITE_ENQUIRY } from "@/lib/contact";
 import ButtonLink from "./ButtonLink";
+import ExampleChat from "./ExampleChat";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section className="dark">
-      <div className={`container ${styles.inner}`}>
-        <div>
-          <p className={styles.role}>Web developer in Cape Town</p>
-          <h1 className={styles.title}>
-            Clean, fast websites. <span>Built with care.</span>
-          </h1>
-          <p className={styles.intro}>
-            I build websites and web apps for small businesses, and I&apos;m
-            open to junior developer roles.
-          </p>
-          <div className={styles.actions}>
-            <ButtonLink href="#contact" variant="primary">
-              Start a project
-            </ButtonLink>
-            {publishedProjects.length > 0 && (
-              <ButtonLink href="#work" variant="outline">
-                View my work
-              </ButtonLink>
-            )}
-          </div>
-        </div>
-        <DeviceIllustration />
+    <section className={`container ${styles.hero}`}>
+      <div className={styles.intro}>
+        <h1 className={styles.title}>
+          {/* &nbsp; stops "Cape Town" splitting across two lines. */}
+          Websites that help Cape&nbsp;Town businesses get found and contacted.
+        </h1>
+        <p className={styles.text}>
+          A website, your Google Business Profile and an easy way for customers
+          to reach you.
+        </p>
+        <ButtonLink href={WEBSITE_ENQUIRY}>WhatsApp me</ButtonLink>
       </div>
-    </section>
-  );
-}
 
-// Decorative browser window and phone, drawn with CSS shapes.
-function DeviceIllustration() {
-  return (
-    <div className={styles.devices} aria-hidden="true" data-hero-devices>
-      <div className={styles.browser}>
-        <div className={styles.browserHeading} />
-        <div className={styles.browserLine} />
-        <div className={styles.browserLineShort} />
-      </div>
-      <div className={styles.phone}>
-        <div className={styles.phoneHeading} />
-        <div className={styles.phoneImage} />
-        <div className={styles.phoneLine} />
-        <div className={styles.phoneLineShort} />
-      </div>
-    </div>
+      <ExampleChat />
+    </section>
   );
 }

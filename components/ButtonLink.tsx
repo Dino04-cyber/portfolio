@@ -3,17 +3,12 @@ import styles from "./ButtonLink.module.css";
 
 type ButtonLinkProps = {
   href: string;
-  variant: "primary" | "outline";
   children: ReactNode;
 };
 
-export default function ButtonLink({
-  href,
-  variant,
-  children,
-}: ButtonLinkProps) {
+export default function ButtonLink({ href, children }: ButtonLinkProps) {
   return (
-    <a href={href} className={`${styles.button} ${styles[variant]}`}>
+    <a href={href} className={styles.button}>
       {children}
     </a>
   );

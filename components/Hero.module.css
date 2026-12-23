@@ -1,127 +1,42 @@
-.inner {
+.hero {
   display: grid;
   gap: 56px;
   align-items: center;
-  padding-block: 48px 80px;
-}
-
-.role {
-  margin-bottom: 20px;
-  color: var(--lilac);
-  font-size: 1.1875rem;
+  padding-block: 40px 56px;
 }
 
 .title {
-  font-size: clamp(2rem, 1.25rem + 3.6vw, 3.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.title span {
-  display: block;
-}
-
-.intro {
-  max-width: 520px;
-  margin: 28px 0 40px;
-  color: var(--grey-on-dark);
-  font-size: 1.25rem;
-  line-height: 1.55;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.devices {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  height: 340px;
-}
-
-.browser {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  width: 88%;
-  height: 250px;
-  padding: 24px;
-  border-radius: 18px;
-  background: var(--lilac);
-}
-
-.phone {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 120px;
-  height: 230px;
-  padding: 16px;
-  border: 6px solid var(--grey-frame);
-  border-radius: 24px;
-  background: var(--white);
-}
-
-.browserHeading,
-.phoneHeading {
-  height: 14px;
-  border-radius: 999px;
-  background: var(--black);
-}
-
-.browserHeading {
-  width: 45%;
-}
-
-.phoneHeading {
-  width: 70%;
-  height: 10px;
-}
-
-.browserLine,
-.browserLineShort,
-.phoneLine,
-.phoneLineShort {
-  height: 10px;
-  border-radius: 999px;
-}
-
-.browserLine {
-  width: 70%;
-  margin-top: 16px;
-  background: var(--white);
-}
-
-.browserLineShort {
-  width: 55%;
-  margin-top: 10px;
-  background: var(--white);
-}
-
-.phoneImage {
-  height: 80px;
-  margin-top: 14px;
-  border-radius: 16px;
-  background: var(--lilac);
-}
-
-.phoneLine {
-  margin-top: 14px;
-  background: var(--grey-line);
-}
-
-.phoneLineShort {
-  width: 60%;
-  margin-top: 8px;
-  background: var(--grey-line);
+.text {
+  max-width: 30em;
+  margin-block: 24px 32px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  line-height: 1.5;
 }
 
 @media (min-width: 900px) {
-  .inner {
-    grid-template-columns: 588fr 348fr;
-    padding-block: 80px 112px;
+  .hero {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 64px;
+    padding-block: 72px 96px;
+  }
+}
+
+/* Plays once on load. Without motion the hero is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: fade-in 0.6s ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }

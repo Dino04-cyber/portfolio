@@ -1,33 +1,24 @@
 .button {
   display: inline-block;
   padding: 14px 28px;
-  border: 1px solid var(--lilac);
   border-radius: 999px;
-}
-
-.primary {
-  background: var(--lilac);
-  color: var(--black);
+  background: var(--button, var(--heading));
+  color: var(--button-text, var(--page));
   font-weight: 600;
 }
 
-.outline {
-  color: var(--white);
-  font-weight: 500;
-}
-
 .button:hover {
-  box-shadow: 0 10px 24px rgb(196 176 255 / 0.45);
+  background: var(--button-hover, var(--accent));
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .button {
     transition:
-      transform 0.2s,
-      box-shadow 0.2s;
+      background-color 0.2s,
+      transform 0.2s;
   }
 
-  .button:hover {
-    transform: translateY(-3px);
+  .button:active {
+    transform: scale(0.96);
   }
 }
