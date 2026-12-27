@@ -1,56 +1,92 @@
+/* A see-through bar that floats over the page as you scroll. */
 .header {
-  border-bottom: 1px solid var(--border);
-}
-
-/* On phones the links sit on their own row, so none are hidden in a menu. */
-.bar {
+  position: sticky;
+  z-index: 2;
+  top: 12px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
+  gap: 8px;
+  width: min(100% - 24px, 820px);
+  margin: 12px auto 0;
+  padding: 4px 14px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 999px;
+  background: linear-gradient(
+    100deg,
+    rgb(255 252 245 / 76%),
+    rgb(205 234 248 / 62%)
+  );
+  box-shadow: 0 8px 28px rgb(16 29 50 / 14%);
+  color: var(--heading);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .logo {
-  width: 36px;
+  flex: none;
+  width: 32px;
   height: auto;
 }
 
 .nav {
-  order: 1;
   display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 4px;
+  gap: clamp(4px, 20vw - 60px, 20px);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
+/* A line that draws itself under the link. */
 .nav a {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   min-width: 44px;
-  min-height: 44px;
-}
-
-.nav a:last-child {
-  justify-content: flex-end;
-}
-
-/* A line that draws itself under the link. */
-.nav a {
+  min-height: 48px;
   background: linear-gradient(var(--logo), var(--logo)) 0 calc(100% - 8px) /
     0 2px no-repeat;
 }
 
 .nav a:hover,
 .nav a:active {
-  color: var(--heading);
   background-size: 100% 2px;
 }
 
+.number {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .header {
+    padding: 6px 28px;
+  }
+
+  .nav {
+    gap: 36px;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .number {
+    display: inline;
+  }
+}
+
+/* For people who ask their device for less see-through effects. */
+@media (prefers-reduced-transparency: reduce) {
+  .header {
+    background: var(--card);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .header {
+    animation: drop 0.6s ease-out;
+  }
+
   .nav a {
     transition:
       background-size 0.3s ease-out,
@@ -63,29 +99,8 @@
   }
 }
 
-.number {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .bar {
-    flex-wrap: nowrap;
-    min-height: 72px;
-    padding-block: 12px;
-  }
-
-  .nav {
-    order: 0;
-    width: auto;
-    gap: clamp(20px, 2.5vw, 36px);
-    margin: 0;
-    font-family: var(--font-mono), monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .number {
-    display: inline;
+@keyframes drop {
+  from {
+    transform: translateY(-24px);
   }
 }

@@ -271,93 +271,98 @@
   }
 }
 
-/* Small screens: a taller frame with the words above the booking card. */
+/* Small screens: the frame is shaped like a phone, and each website fills the
+   space on its own side of the slider. */
 @media (max-width: 799px) {
-  .handle {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-
   .frame {
-    aspect-ratio: 2 / 3;
+    max-width: 420px;
+    margin-inline: auto;
+    aspect-ratio: 9 / 16;
   }
 
+  /* The old text wraps to fit its side, up to the full width. */
   .before {
-    padding: 8cqw 3cqw;
-    font-size: 3.4cqw;
+    padding: 9cqw 4cqw;
+    font-size: 4cqw;
+  }
+
+  .before p {
+    max-width: max(25cqw, (var(--split) - 9) * 1cqw);
+    transform: translateX(min(0cqw, (var(--split) - 32) * 0.7cqw));
   }
 
   .before .oldTitle {
-    font-size: 5cqw;
+    font-size: 6cqw;
   }
 
   .before .oldLinks {
     margin-block: 4cqw;
   }
 
+  /* The new site is laid out at full width, then scaled to fit its side. */
   .content {
-    left: calc((var(--split) + 6) * 1cqw);
-    width: 58cqw;
+    width: 90cqw;
     grid-template-columns: 1fr;
     align-content: center;
     gap: 5cqw;
+    transform: scale(clamp(0.66, (90 - var(--split)) / 90, 1));
+    transform-origin: left center;
   }
 
   .after::after {
     background: linear-gradient(
-      90deg,
-      rgb(23 17 13 / 70%),
+      180deg,
+      rgb(23 17 13 / 62%),
       rgb(23 17 13 / 84%) 45%
     );
   }
 
   .shop,
   .hours {
-    font-size: 3.4cqw;
+    font-size: 4.2cqw;
   }
 
   .headline {
-    margin-block: 2cqw;
-    font-size: 9cqw;
+    margin-block: 2cqw 3cqw;
+    font-size: 11.2cqw;
   }
 
   .booking {
-    padding: 4cqw;
-    border-radius: 4cqw;
-    font-size: 3.3cqw;
-  }
-
-  .bookingTitle {
+    padding: 5cqw;
+    border-radius: 5cqw;
     font-size: 4.6cqw;
   }
 
+  .bookingTitle {
+    font-size: 6.4cqw;
+  }
+
   .choices {
-    gap: 1.6cqw;
-    margin-block: 3cqw;
+    gap: 2cqw;
+    margin-block: 3.5cqw;
   }
 
   .choices li {
-    padding: 2cqw 3cqw;
-    border-radius: 2cqw;
+    padding: 2.4cqw 4cqw;
+    border-radius: 2.6cqw;
   }
 
   .confirm {
-    padding-block: 2.4cqw;
+    padding-block: 3cqw;
   }
 
   .chat {
-    gap: 1.6cqw;
-    margin: 3.4cqw 0 -11cqw -8cqw;
+    gap: 2cqw;
+    margin: 4cqw 0 0;
   }
 
   .chat p {
-    max-width: 48cqw;
-    padding: 2cqw 3cqw;
-    border-radius: 3cqw 3cqw 3cqw 0.6cqw;
+    max-width: 66cqw;
+    padding: 2.6cqw 4cqw;
+    border-radius: 4cqw 4cqw 4cqw 0.8cqw;
   }
 
   .chat p:last-child {
-    border-radius: 3cqw 3cqw 0.6cqw;
+    border-radius: 4cqw 4cqw 0.8cqw;
   }
 }
