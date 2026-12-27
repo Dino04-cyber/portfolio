@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lukew": {
+      "type": "http",
+      "url": "https://www.lukew.com/mcp"
+    }
+  }
+}

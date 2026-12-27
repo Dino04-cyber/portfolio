@@ -1,0 +1,198 @@
+.art {
+  position: relative;
+  perspective: 1100px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 609 / 555;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      55% 55% at 50% 51%,
+      #3d638a 0%,
+      rgb(35 61 96 / 85%) 56%,
+      transparent 100%
+    ),
+    var(--navy);
+}
+
+.grid {
+  position: absolute;
+  top: 4.5%;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+.depth {
+  position: absolute;
+  top: 9.4%;
+  left: 4.9%;
+  width: 91.8%;
+}
+
+.ribbon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pause {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(20 41 73 / 85%);
+  color: var(--card);
+  font: 500 0.75rem var(--font-mono), monospace;
+  cursor: pointer;
+}
+
+.pause:hover {
+  background: var(--logo);
+  color: var(--heading);
+}
+
+.pauseLabel {
+  display: inline-block;
+}
+
+.pause:focus-visible {
+  --focus: var(--card);
+}
+
+.goal {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.goal strong {
+  display: block;
+  color: var(--heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--card);
+  font-size: 1.3125rem;
+}
+
+@media (min-width: 1000px) {
+  .goal {
+    bottom: 24px;
+    left: -27px;
+  }
+}
+
+/* Nothing moves with reduced motion, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+
+/* Without JavaScript the button can't work, so it isn't shown. */
+@media (scripting: none) {
+  .pause {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel,
+  .depth,
+  .goal {
+    transition: transform 0.35s ease-out;
+  }
+
+  .panel {
+    transform: rotateY(calc(var(--x, 0) * 4deg))
+      rotateX(calc(var(--y, 0) * -4deg));
+  }
+
+  .depth {
+    transform: translate(
+      calc(var(--x, 0) * -18px),
+      calc(var(--y, 0) * -18px)
+    );
+  }
+
+  .goal {
+    transform: translate(calc(var(--x, 0) * 12px), calc(var(--y, 0) * 12px));
+  }
+
+  .pause {
+    transition:
+      background 0.25s,
+      color 0.25s,
+      transform 0.45s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  .pause:active {
+    transform: scale(0.92);
+    transition-duration: 0.25s, 0.25s, 0.08s;
+  }
+
+  .pauseLabel {
+    animation: pop 0.3s ease-out;
+  }
+
+  .ribbon {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  [data-paused="true"] .ribbon {
+    animation-play-state: paused;
+  }
+}
+
+/* The artwork turns and shrinks a little as you scroll past it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .art {
+      animation: leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes leave {
+  to {
+    transform: translateY(60px) rotate(3deg) scale(0.92);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(-5deg);
+  }
+}

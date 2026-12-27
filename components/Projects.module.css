@@ -1,5 +1,10 @@
 .list {
   display: grid;
-  gap: 24px;
-  margin-top: 32px;
+  gap: var(--stack) var(--gap);
+}
+
+@media (min-width: 800px) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

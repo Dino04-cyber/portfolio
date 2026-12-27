@@ -2,35 +2,38 @@ import Image from "next/image";
 import type { Project } from "@/data/projects";
 import styles from "./ProjectCard.module.css";
 
-export default function ProjectCard({ project }: { project: Project }) {
+type ProjectCardProps = { project: Project; number: number };
+
+export default function ProjectCard({ project, number }: ProjectCardProps) {
   return (
-    <article className={styles.card}>
-      <div>
-        {project.demo && <p className={styles.demo}>Demo</p>}
-        <h3 className={styles.title}>{project.title}</h3>
-        <p>{project.description}</p>
-        {project.tools.length > 0 && (
-          <p className={styles.tools}>{project.tools.join(", ")}</p>
-        )}
-        {project.url && (
-          <a
-            className={styles.link}
-            href={project.url}
-            aria-label={`Visit live site: ${project.title}`}
-          >
-            Visit live site
-          </a>
-        )}
-      </div>
-      {project.image && (
-        <div className={styles.screenshot}>
+    <article className={`rise ${styles.card}`}>
+      <div className={styles.frame}>
+        {project.image ? (
           <Image
             src={project.image.src}
             alt={project.image.alt}
             fill
-            sizes="(min-width: 900px) 540px, 90vw"
+            sizes="(min-width: 800px) 420px, 90vw"
           />
-        </div>
+        ) : (
+          <span className={styles.number} aria-hidden="true">
+            0{number}
+          </span>
+        )}
+      </div>
+      <h3 className={styles.title}>
+        {project.title}
+        {project.demo && <span className="label pill">Demo</span>}
+      </h3>
+      <p>{project.description}</p>
+      {project.url && (
+        <a
+          className={styles.link}
+          href={project.url}
+          aria-label={`Visit live site: ${project.title}`}
+        >
+          Visit live site
+        </a>
       )}
     </article>
   );

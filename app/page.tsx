@@ -3,8 +3,8 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Packages from "@/components/Packages";
 import Projects from "@/components/Projects";
+import Services from "@/components/Services";
 
 // The build fails if this page ever stops being fully static.
 export const ensureStatic = "navigation";
@@ -19,7 +19,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
-        <Packages />
+        <Services />
         <About />
         <Contact />
       </main>

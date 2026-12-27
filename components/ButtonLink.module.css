@@ -1,24 +1,177 @@
 .button {
-  display: inline-block;
-  padding: 14px 28px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--button, var(--heading));
-  color: var(--button-text, var(--page));
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
-.button:hover {
-  background: var(--button-hover, var(--accent));
+.solid {
+  background: var(--navy);
+  color: var(--card);
+}
+
+.outline {
+  border-color: #7f8a95;
+  color: var(--navy);
+}
+
+.light {
+  background: var(--page);
+  color: var(--navy);
+}
+
+/* A blob of the logo's blue that waits below the button and rises on hover.
+   The uneven corners make it look liquid as it turns. */
+.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: -20%;
+  width: 140%;
+  aspect-ratio: 1;
+  border-radius: 44% 48% 42% 50%;
+  background: var(--logo);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--heading);
+    box-shadow: 0 10px 22px rgb(0 163 228 / 40%);
+    transform: translateY(-4px);
+  }
+
+  /* The arrow leans the way it points. */
+  .button:hover .arrow {
+    transform: translate(3px, -3px) scale(1.25);
+  }
+
+  .button:hover .arrow[data-arrow="↓"] {
+    transform: translateY(4px) scale(1.25);
+  }
+
+  .button:hover::before {
+    transform: translateY(-75%) rotate(120deg);
+  }
+}
+
+/* Click effects: a ripple from where you press, and the arrow flies off and
+   comes back. Both are added by ButtonLink.tsx on each press. */
+.arrow {
+  display: inline-block;
+}
+
+.ripple {
+  position: absolute;
+  z-index: -1;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Springs back when you let go. */
   .button {
     transition:
-      background-color 0.2s,
-      transform 0.2s;
+      color 0.25s,
+      box-shadow 0.3s,
+      transform 0.45s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  .arrow {
+    transition: transform 0.35s cubic-bezier(0.3, 2, 0.5, 1);
+  }
+
+  .button::before {
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
   }
 
   .button:active {
-    transform: scale(0.96);
+    transform: scale(0.92);
+    transition-duration: 0.25s, 0.3s, 0.08s;
+  }
+
+  .ripple {
+    animation: ripple 0.6s ease-out;
+  }
+
+  .launch {
+    --x: 18px;
+    --y: -18px;
+
+    animation: launch 0.5s ease-in-out;
+  }
+
+  .launch[data-arrow="↓"] {
+    --x: 0;
+    --y: 24px;
+  }
+}
+
+/* Phones have no hover, so a tap fills the button with blue instead. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .button:active {
+    color: var(--heading);
+  }
+
+  .ripple {
+    background: var(--logo);
+    animation: fill 0.9s ease-out;
+  }
+}
+
+@keyframes fill {
+  from {
+    opacity: 1;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(22);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(22);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.4;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(22);
+  }
+}
+
+/* Leaves in the arrow's direction, then comes in from the other side. */
+@keyframes launch {
+  45% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+
+  46% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * -1), calc(var(--y) * -1));
   }
 }

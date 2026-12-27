@@ -16,20 +16,26 @@ My freelance portfolio. The audience is local businesses in Cape Town.
 
 ## Design
 - Mobile first.
-- Font: Manrope.
-- Page #F7F3EA, cards #FFFDF8, borders #DDD5C8 (1px).
-- Headings and buttons #2A2F36, body text #4A4F57.
-- Accent blue #3B6A91: small highlights and the Contact panel.
-- Soft blue #A9C6DA: fills only, never text.
-- Define colours once as CSS variables.
-- Rounded shapes. No lilac or dark sections.
-- No gradients, emoji icons or decorative graphics, except the hero
-  illustration.
+- Match the "Portfolio" Figma file. Its sample name, claims and projects
+  are placeholders: use my real details.
+- Fonts: Inter; IBM Plex Mono for small labels; Playfair Display italic
+  only in the barber demo.
+- Page #F6F2E9, cards #FFFCF5, grey bands #ECEDE9, borders #D4D5D2.
+- Headings #101D32, body text #505C68, navy panels and buttons #142949.
+- Logo blue #00A3E4: fills only, never text on a light background.
+- Define colours and spacing once as CSS variables in globals.css.
+- Rounded shapes. No emoji icons.
+- Motion must respect reduced motion. Anything that loops needs a pause
+  button.
 - My approved colours, copy and section order are the starting point.
   If a skill suggests something better, show me the idea, why it's
   better and any trade-off. Wait for my approval before using it.
 
 ## Content
+- Focus: booking websites. Bookings happen in a WhatsApp chat only: there is
+  no back end, so never promise on-site booking or automatic messages.
+- No prices anywhere on the site.
+- Never name or show a client's business without confirmed permission.
 - No invented testimonials, results or stats.
 - No ranking or business growth guarantees.
 - Label demo projects as "Demo". Never present them as client work.

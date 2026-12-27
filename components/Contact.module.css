@@ -1,37 +1,32 @@
 .panel {
-  /* Light button and focus ring, so both stand out on the blue. */
-  --button: var(--page);
-  --button-text: var(--heading);
-  --button-hover: var(--card);
-  --focus: var(--page);
+  --focus: var(--card);
 
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 40px 24px 28px;
-  border-radius: 28px;
-  background: var(--accent);
-  color: var(--page);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--stack);
+  padding: clamp(32px, 4vw, 54px) clamp(24px, 3.4vw, 48px);
+  border-radius: 20px;
+  background: var(--navy);
+  color: var(--on-navy);
 }
 
-.title {
-  max-width: 12em;
-  margin-bottom: 32px;
+.panel :global(.label) {
   color: inherit;
-  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
-  line-height: 1.08;
 }
 
-.email {
-  margin-top: 12px;
-  padding-block: 12px;
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.panel h2 {
+  margin-block: 14px;
+  color: var(--card);
 }
 
-@media (min-width: 760px) {
-  .panel {
-    padding: 72px 64px 56px;
-  }
+.text {
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }

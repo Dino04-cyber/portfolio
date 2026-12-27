@@ -8,5 +8,9 @@ export function whatsappLink(message: string) {
 }
 
 export const WEBSITE_ENQUIRY = whatsappLink(
-  "Hi Osvaldino, I'd like to ask about a website for my business.",
+  "Hi Osvaldino, I'd like to ask about a booking website for my business.",
+);
+
+export const SERVICES_ENQUIRY = whatsappLink(
+  "Hi Osvaldino, I'd like to ask about your services.",
 );
